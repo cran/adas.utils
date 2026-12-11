@@ -1,3 +1,7 @@
+# adas.utils 1.5.1
+
+* Fixed a bug in Pareto charts that wrongly ordered the categories labels.
+
 # adas.utils 1.5.0
 
 * `ggTukey()` on data frames now supports grouped tibbles and a `.by` argument, like `dplyr::summarise()`; further grouping variables become facets. The `splt` argument is deprecated.

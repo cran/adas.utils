@@ -527,7 +527,7 @@ geom_pareto_bars <- function(
     )
   }
 
-  ggplot2::layer(
+  pareto_layer(ggplot2::layer(
     data = data,
     mapping = mapping,
     stat = stat,
@@ -539,7 +539,7 @@ geom_pareto_bars <- function(
       na.rm = na.rm,
       ...
     )
-  )
+  ))
 }
 
 #' @rdname geom_pareto_bars
@@ -555,7 +555,7 @@ stat_pareto_bars <- function(
   show.legend = NA,
   inherit.aes = TRUE
 ) {
-  ggplot2::layer(
+  pareto_layer(ggplot2::layer(
     data = data,
     mapping = mapping,
     stat = StatParetoBars,
@@ -567,7 +567,21 @@ stat_pareto_bars <- function(
       na.rm = na.rm,
       ...
     )
-  )
+  ))
+}
+
+# A stat only sees x after the discrete scale has mapped it to positions, so it
+# cannot reorder the axis: reorder x by decreasing |y| before the scale trains.
+# The mapping is restored afterwards so the default axis title stays unchanged.
+pareto_layer <- function(lyr) {
+  ggplot2::ggproto(NULL, lyr, compute_aesthetics = function(self, data, plot) {
+    m <- self$computed_mapping
+    if (!is.null(m$x) && !is.null(m$y)) {
+      self$computed_mapping$x <- rlang::quo(stats::reorder(!!m$x, -abs(!!m$y)))
+      on.exit(self$computed_mapping <- m)
+    }
+    ggplot2::ggproto_parent(lyr, self)$compute_aesthetics(data, plot)
+  })
 }
 
 StatParetoBars <- ggplot2::ggproto(
@@ -580,11 +594,11 @@ StatParetoBars <- ggplot2::ggproto(
       return(data.frame())
     }
 
-    ord <- order(abs(data$y), decreasing = TRUE)
-    sorted <- data[ord, , drop = FALSE]
+    # x positions already follow decreasing |y|: see pareto_layer()
+    sorted <- data[order(data$x), , drop = FALSE]
 
-    x_labels <- as.character(sorted$x)
-    x_pos <- seq_len(nrow(sorted))
+    x_labels <- scales$x$get_limits()[sorted$x]
+    x_pos <- sorted$x
 
     data.frame(
       x = x_pos,
@@ -618,7 +632,7 @@ geom_pareto_line <- function(
 ) {
   cumulative <- match.arg(cumulative)
 
-  ggplot2::layer(
+  pareto_layer(ggplot2::layer(
     data = data,
     mapping = mapping,
     stat = stat,
@@ -631,7 +645,7 @@ geom_pareto_line <- function(
       na.rm = na.rm,
       ...
     )
-  )
+  ))
 }
 
 #' Pareto cumulative points
@@ -658,7 +672,7 @@ geom_pareto_point <- function(
 ) {
   cumulative <- match.arg(cumulative)
 
-  ggplot2::layer(
+  pareto_layer(ggplot2::layer(
     data = data,
     mapping = mapping,
     stat = stat,
@@ -671,7 +685,7 @@ geom_pareto_point <- function(
       na.rm = na.rm,
       ...
     )
-  )
+  ))
 }
 
 
@@ -738,7 +752,7 @@ stat_pareto_line <- function(
 ) {
   cumulative <- match.arg(cumulative)
 
-  ggplot2::layer(
+  pareto_layer(ggplot2::layer(
     data = data,
     mapping = mapping,
     stat = StatParetoLine,
@@ -751,7 +765,7 @@ stat_pareto_line <- function(
       na.rm = na.rm,
       ...
     )
-  )
+  ))
 }
 
 StatParetoLine <- ggplot2::ggproto(
@@ -766,8 +780,8 @@ StatParetoLine <- ggplot2::ggproto(
       return(data.frame())
     }
 
-    ord <- order(abs(data$y), decreasing = TRUE)
-    sorted <- data[ord, , drop = FALSE]
+    # x positions already follow decreasing |y|: see pareto_layer()
+    sorted <- data[order(data$x), , drop = FALSE]
 
     abs_values <- abs(sorted$y)
     cum_values <- cumsum(abs_values)
@@ -776,8 +790,8 @@ StatParetoLine <- ggplot2::ggproto(
       cum_values <- if (total > 0) cum_values / total else rep(0, length(cum_values))
     }
 
-    x_labels <- as.character(sorted$x)
-    x_pos <- seq_len(nrow(sorted))
+    x_labels <- scales$x$get_limits()[sorted$x]
+    x_pos <- sorted$x
 
     data.frame(
       x = x_pos,

@@ -1,10 +1,10 @@
-35d64223d5fb6da1ff39636cfd1c4136 *DESCRIPTION
+8e35a9cc7aa51586b77c9bf974b8b9bc *DESCRIPTION
 19957586fc482ca0388582021728cdb4 *NAMESPACE
-dba173d6edbf004938a34ee98fdf1424 *NEWS.md
+e0beb48772effbf9a4074e968fb06291 *NEWS.md
 d6f56fe65eedc6e8199ff6200ed1c19a *R/adas.utils-package.R
 7fca45fbdc19715d722a9cd248b391af *R/data.R
 1afb7bb3129d6e9278290be89d25c78b *R/factorial_plan.R
-66a2c2ac7fa8033910c01901c3a22cb8 *R/geoms.R
+a23dbf2fb737a05729857806f4765517 *R/geoms.R
 a2dd7802a9954dc5ccea3ed02de297c4 *R/predictions.R
 9a7d190058c099d0d3cad2a86e5a1250 *R/residuals.R
 b618f68c213e28693987d710a56ef97a *R/stats.R
@@ -18,7 +18,7 @@ e60761e78c07859b1b192a84f940a9d1 *data/cotton.rda
 d86a9bd047a4501d4fe729675ee6bcfe *data/filtration.rda
 76cdc1c1f3c81ee34b3c1554e69c292e *inst/doc/adas.utils.R
 78128074b708577fb318b143a2aba2ee *inst/doc/adas.utils.Rmd
-e9c2fc7be1354fa60d34adacad89f8f6 *inst/doc/adas.utils.html
+fc3fd4b72dcab545276aea47f6a5700a *inst/doc/adas.utils.html
 363b56c6efd9f085a6f878bc68cc1ccb *man/adas.utils-package.Rd
 57d293a5f520448151f8ddec9b61b584 *man/add_predictions.Rd
 ad601eed8c38350de7b9465d74f75335 *man/add_residuals.Rd
@@ -78,7 +78,7 @@ b32acffc5772f10d880cfa832b738580 *man/pareto_chart.data.frame.Rd
 2ec3d25b0646502d62dbfc42c8bb82bc *man/scale_y_pareto.Rd
 328b7bcfe2f20902c6c40013ecb59d88 *tests/testthat.R
 0529c98e72a5a945a21d882099639774 *tests/testthat/test-factorial_plan.R
-bc438456546cf8f1b84bb6dbd1c34cbd *tests/testthat/test-pareto.R
+30b7fd12c10c96c9c23a93a6b7b60ade *tests/testthat/test-pareto.R
 d55db77a8ab8995db2cd30bc50d2fb81 *tests/testthat/test-predictions.R
 32239512a580c319425b9dde43dfe649 *tests/testthat/test-qqhn.R
 fbe818f1d8e851dfc4c67ee40636eac8 *tests/testthat/test-residuals.R
